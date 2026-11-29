@@ -8,31 +8,31 @@ ja:
   - slug: types
     title: 型
     summary: 組込み型、struct と enum、ジェネリクス、種（Copy / Shared / Affine）
-    ready: false
+    ready: true
   - slug: values
     title: 値と引数モード
     summary: let と var、借用・inout・move、ライフタイムの無い参照
-    ready: false
+    ready: true
   - slug: operators
     title: 演算子
     summary: 部分順序の優先順位、ラップと飽和の演算、変換
-    ready: false
+    ready: true
   - slug: functions
     title: 関数・メソッド・trait
     summary: 完全注釈のシグネチャ、呼び出しの印、trait と derive
-    ready: false
+    ready: true
   - slug: control
     title: 制御とエラー
     summary: if・match・for・while、Result と ?、panic
-    ready: false
+    ready: true
   - slug: effects
     title: エフェクトと handler
     summary: uses によるエフェクト行、Alloc、handler によるテスト
-    ready: false
+    ready: true
   - slug: rt
     title: リアルタイム（rt）
     summary: ヒープ確保・ブロック・再帰をしないことの検査
-    ready: false
+    ready: true
   - slug: flow
     title: flow（信号処理）
     summary: 遅延と帰還、レート、インスタンス、生成される API
@@ -40,8 +40,8 @@ ja:
   - slug: targets
     title: メモリ・ターゲット・export
     summary: 固定サイズの状態、ヒープ無しのターゲット、C の API
-    ready: false
+    ready: true
   - slug: tools
     title: ツールと診断
     summary: 安定した診断コード、修正候補、onsa のコマンド
-    ready: false
+    ready: true

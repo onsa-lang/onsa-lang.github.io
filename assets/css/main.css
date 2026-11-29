@@ -361,6 +361,20 @@ pre.shiki {
   }
 }
 
+/* この版のコンパイラが未対応の機能を使い、まだ検査できない例（{: .unchecked}） */
+pre.unchecked {
+  border-style: dashed;
+}
+
+pre.unchecked::before {
+  content: "この版のコンパイラでは未検査の例";
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+}
+
 /* 診断やコマンドの出力 */
 pre.output {
   background: var(--bg-soft);
