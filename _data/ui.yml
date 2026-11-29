@@ -1,0 +1,20 @@
+# 画面の固定の文言。言語ごとに並べる（英語を足すときは en: を加える）
+ja:
+  nav:
+    - title: 概要と特徴
+      url: /about/
+    - title: 目標
+      url: /goals/
+    - title: 言語ツアー
+      url: /tour/
+  github: GitHub
+  draft_badge: 仕様策定中
+  tour: 言語ツアー
+  toc: 目次
+  prev: 前の章
+  next: 次の章
+  pending: 準備中
+  chapter: 章
+  footer_license: Onsa は MIT ライセンスで公開されています。
+  footer_spec: 仕様の原文
+  skip: 本文へ移動

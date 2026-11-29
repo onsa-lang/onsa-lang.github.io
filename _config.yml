@@ -1,0 +1,38 @@
+title: Onsa
+description: LLM が書き、人間が監査し、コンパイラが局所的に否定する、DSP 開発のための言語
+url: https://onsa-lang.github.io
+baseurl: ""
+
+# 言語の版と、リポジトリの場所（ページの中から参照する）
+onsa:
+  draft: "Draft 0.3"
+  repo: https://github.com/centrevillage/onsalang
+  spec: https://github.com/centrevillage/onsalang/tree/dev/spec
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  # コードのハイライトはブラウザ側の Shiki で行う（assets/js/highlight.js）。
+  # Rouge を止めて、``` の言語名を class="language-xxx" のまま残す。
+  syntax_highlighter_opts:
+    disable: true
+
+# 日本語を既定の言語にする。英語を足すときは /en/ の下に置き、lang: en を与える。
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page
+      lang: ja
+  - scope:
+      path: "tour"
+    values:
+      layout: tour
+
+exclude:
+  - onsa_logo.svg # ロゴの元データ（Inkscape）。サイトでは assets/onsa-logo.svg を使う
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .bundle

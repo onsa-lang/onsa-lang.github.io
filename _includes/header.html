@@ -1,0 +1,14 @@
+{% assign ui = site.data.ui[page.lang] %}
+<a class="skip" href="#main">{{ ui.skip }}</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}"><img class="logo" src="{{ '/assets/onsa-logo.svg' | relative_url }}" alt="" width="35" height="28"><span>Onsa</span></a>
+    <span class="badge">{{ ui.draft_badge }} · {{ site.onsa.draft }}</span>
+    <nav class="site-nav" aria-label="サイト">
+      {% for item in ui.nav %}
+      <a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+      <a href="{{ site.onsa.repo }}">{{ ui.github }}</a>
+    </nav>
+  </div>
+</header>

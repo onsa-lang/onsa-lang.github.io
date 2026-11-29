@@ -1,0 +1,40 @@
+---
+layout: default
+---
+{% assign ui = site.data.ui[page.lang] %}
+{% assign chapters = site.data.tour[page.lang] %}
+{% assign current = nil %}{% assign prev = nil %}{% assign next = nil %}{% assign found = false %}
+{% for ch in chapters %}
+  {% if found and next == nil and ch.ready %}{% assign next = ch %}{% endif %}
+  {% if ch.slug == page.chapter %}{% assign current = ch %}{% assign number = forloop.index %}{% assign found = true %}{% endif %}
+  {% if found == false and ch.ready %}{% assign prev = ch %}{% endif %}
+{% endfor %}
+<div class="wrap tour">
+  <aside class="tour-side">
+    <nav aria-label="{{ ui.toc }}">
+      <p class="tour-side-title"><a href="{{ '/tour/' | relative_url }}">{{ ui.tour }}</a></p>
+      <ol>
+        {% for ch in chapters %}
+        <li{% if ch.slug == page.chapter %} class="is-current"{% endif %}>
+          {% if ch.ready %}<a href="{{ '/tour/' | append: ch.slug | append: '/' | relative_url }}"{% if ch.slug == page.chapter %} aria-current="page"{% endif %}>{{ ch.title }}</a>
+          {% else %}<span class="is-pending">{{ ch.title }} <small>{{ ui.pending }}</small></span>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </nav>
+  </aside>
+  <article class="prose tour-main">
+    <header class="page-head">
+      {% if current %}<p class="eyebrow"><a href="{{ '/tour/' | relative_url }}">{{ ui.tour }}</a> · {{ number | prepend: '0' | slice: -2, 2 }}</p>{% endif %}
+      <h1>{{ page.title }}</h1>
+      {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+    </header>
+    {{ content }}
+    {% if current %}
+    <nav class="pager" aria-label="{{ ui.prev }}と{{ ui.next }}">
+      {% if prev %}<a class="pager-prev" href="{{ '/tour/' | append: prev.slug | append: '/' | relative_url }}"><small>← {{ ui.prev }}</small>{{ prev.title }}</a>{% else %}<span></span>{% endif %}
+      {% if next %}<a class="pager-next" href="{{ '/tour/' | append: next.slug | append: '/' | relative_url }}"><small>{{ ui.next }} →</small>{{ next.title }}</a>{% endif %}
+    </nav>
+    {% endif %}
+  </article>
+</div>
